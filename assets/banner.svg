@@ -1,0 +1,44 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F97316" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="78%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0A0907" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="320" rx="16" fill="#0A0907"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="15.5" stroke="#F97316" stroke-opacity="0.30"/>
+
+  <!-- File badge -->
+  <rect x="56" y="48" width="182" height="30" rx="15" fill="#18120E" stroke="#F97316" stroke-opacity="0.5"/>
+  <circle cx="76" cy="63" r="4.5" fill="#F97316"/>
+  <text x="90" y="68" fill="#F97316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">foliopress.typ</text>
+
+  <!-- Title & Subtitle -->
+  <text x="56" y="142" fill="#F8F6F0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">FolioPress</text>
+  <text x="56" y="182" fill="#A8A29E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20">Editor técnico por bloques con compilación determinista a PDF vía Typst</text>
+
+  <!-- Tech pills -->
+  <rect x="56" y="226" width="98" height="28" rx="6" fill="#18120E" stroke="#292524"/>
+  <text x="105" y="245" text-anchor="middle" fill="#F97316" font-family="ui-monospace, monospace" font-size="12">Next.js 15</text>
+  <rect x="164" y="226" width="84" height="28" rx="6" fill="#18120E" stroke="#292524"/>
+  <text x="206" y="245" text-anchor="middle" fill="#E7E5E4" font-family="ui-monospace, monospace" font-size="12">Go 1.23</text>
+  <rect x="258" y="226" width="80" height="28" rx="6" fill="#18120E" stroke="#292524"/>
+  <text x="298" y="245" text-anchor="middle" fill="#E7E5E4" font-family="ui-monospace, monospace" font-size="12">Typst</text>
+
+  <!-- Paginated document visual -->
+  <g transform="translate(830, 46)">
+    <rect x="24" y="16" width="240" height="208" rx="10" fill="#14110F" stroke="#F97316" stroke-opacity="0.25"/>
+    <rect x="0" y="0" width="240" height="208" rx="10" fill="#181411" stroke="#F97316" stroke-opacity="0.5"/>
+    <rect x="24" y="24" width="90" height="10" rx="3" fill="#F97316"/>
+    <rect x="24" y="46" width="192" height="6" rx="2" fill="#44403C"/>
+    <rect x="24" y="60" width="168" height="6" rx="2" fill="#44403C"/>
+    <rect x="24" y="84" width="90" height="66" rx="6" fill="#292524" stroke="#F97316" stroke-opacity="0.3"/>
+    <rect x="126" y="84" width="90" height="66" rx="6" fill="#292524" stroke="#F97316" stroke-opacity="0.3"/>
+    <text x="196" y="190" fill="#F97316" font-family="ui-monospace, monospace" font-size="11">01 / 12</text>
+  </g>
+</svg>
