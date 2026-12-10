@@ -5,10 +5,15 @@ docs/ARCHITECTURE.md
 # Entorno y dependencias
 .env
 .env.*
+!.env.example
 node_modules/
 .next/
 out/
 dist/
+coverage/
+*.tsbuildinfo
+server/data/
+data/
 *.exe
 *.pdf
 *.docx
