@@ -117,8 +117,9 @@ Typst incluye las fuentes *Libertinus Serif* y *DejaVu Sans Mono*; con `--ignore
 ## Inicio rápido
 
 ```bash
-# 1. Copiar variables de entorno de ejemplo
-cp .env.example .env
+# 1. Variables de entorno: el servidor lee variables del proceso (no carga .env).
+#    Usa .env.example como referencia y expórtalas en tu shell; en Git Bash:
+set -a; . ./.env.example; set +a
 
 # 2. Servidor Go (API en http://localhost:8081)
 cd server
@@ -126,6 +127,8 @@ export TYPST_BIN=/ruta/a/typst        # opcional si "typst" está en PATH
 go run ./cmd/server
 
 # 3. Editor web (http://localhost:3104)
+#    Para apuntar a otra API, crea web/.env.local con NEXT_PUBLIC_API_BASE=...
+#    (Next.js lo carga automáticamente); no hace falta para el valor por defecto.
 cd web
 pnpm install
 pnpm dev
@@ -142,7 +145,7 @@ Variables principales (ver `.env.example`):
 | `CORS_ORIGIN` | `http://localhost:3104,…` | Orígenes permitidos |
 | `NEXT_PUBLIC_API_BASE` | `http://localhost:8081` | API que consume el editor |
 
-La API busca Typst primero en `PATH` y después en `TYPST_BIN`. Si no lo encuentra, el servidor arranca igualmente y las vistas previas responden `503` con un mensaje claro.
+La API usa `TYPST_BIN` si está definido y, en caso contrario, busca `typst` en `PATH`. Si no lo encuentra, el servidor arranca igualmente y las vistas previas responden `503` con un mensaje claro.
 
 ---
 
@@ -258,4 +261,4 @@ Limitaciones conocidas:
 - No expongas la API a Internet sin añadir autenticación y cuotas.
 - Solo se admiten PNG y JPEG (sin SVG, GIF ni WebP) para evitar contenido ejecutable y garantizar compatibilidad con Word.
 - El índice del DOCX es un campo que el usuario debe actualizar; el PDF ya lo genera completo.
-- El editor no incluye listas, columnas múltiples ni edición de estilos tipográficos: el diseño se controla con el contrato y la plantilla.
+- El editor no incluye listas, columnas múltiples ni más control tipográfico que negrita, cursiva y tachado: márgenes, tamaños y diseño se controlan con el contrato y la plantilla.
